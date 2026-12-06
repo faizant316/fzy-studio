@@ -2,6 +2,22 @@
 // one out: change a price or a line here and the page follows. These are for
 // looking over, not signing: there are no terms here and nothing to accept.
 
+// A short film of the client's own site under a package: their domain typed into
+// a browser, the page loading, scrolling and a service being booked. Captures live
+// in public/<src>-page.jpg and -sheet.jpg; numbers are CSS pixels.
+export type FilmRect = { x: number; y: number; w: number; h: number };
+export type FilmCut = {
+  src: string;
+  w: number;
+  h: number;
+  hdrH: number;
+  pageH: number;
+  stops: { work: number; end: number };
+  card: FilmRect;
+  book: FilmRect;
+};
+export type Film = { domain: string; caption: string; desktop: FilmCut; mobile: FilmCut };
+
 export type Package = {
   id: string;
   name: string;
@@ -18,6 +34,7 @@ export type Package = {
   bestIf: string;
   recommended?: { why: string };
   more?: { title: string; p: string };
+  film?: Film;
 };
 
 // One row of the side-by-side table: true / false per package, or a short word.
@@ -71,7 +88,7 @@ const grace: Breakdown = {
       id: "portfolio",
       name: "Portfolio website",
       short: "Portfolio",
-      sub: "What you see in the demo",
+      sub: "==What you see in the demo==",
       price: 1500,
       weeks: "About 2 weeks",
       pitch:
@@ -84,6 +101,12 @@ const grace: Breakdown = {
         ["Your own editor", "Change prices, services, photos and wording yourself, from your phone."],
       ],
       bestIf: "you want a real website that replaces your Linktree, and you are happy with Acuity running your bookings.",
+      film: {
+        domain: "bygraceangelica.com",
+        caption: "A preview: your site, live at bygraceangelica.com",
+        desktop: { src: "/packages/grace/desktop", w: 1280, h: 800, hdrH: 78, pageH: 2596, stops: { work: 722, end: 1796 }, card: { x: 36, y: 278, w: 1208, h: 199 }, book: { x: 684, y: 668, w: 231, h: 52 } },
+        mobile: { src: "/packages/grace/mobile", w: 390, h: 844, hdrH: 64, pageH: 2861, stops: { work: 1076, end: 2017 }, card: { x: 20, y: 245, w: 350, h: 178 }, book: { x: 16, y: 780, w: 197, h: 52 } },
+      },
     },
     {
       id: "dashboard",
@@ -93,7 +116,7 @@ const grace: Breakdown = {
       price: 2500,
       weeks: "About 3 weeks",
       pitch:
-        "Everything in Package 1, plus a full private CRM dashboard with everything the business side of your glam needs: every client, every inquiry, your numbers and your shop, in one place you can open from your phone. Acuity keeps handling your bookings.",
+        "Everything in Package 1, plus ==a full private CRM dashboard== with everything the business side of your glam needs: every client, every inquiry, your numbers and your shop, in one place you can open from your phone. Acuity keeps handling your bookings.",
       includes: [
         ["Your full client list", "Every client in one searchable list, with their contact info and Instagram. Your Acuity clients are brought in at launch, and every new inquiry from your site is added on its own."],
         ["A profile for every client", "Notes and photos on each one: the products, shades and lashes you used, skin notes and photos of their look, so repeat clients get the same glam or better."],
@@ -119,7 +142,7 @@ const grace: Breakdown = {
       price: 5000,
       weeks: "About 4 to 5 weeks",
       pitch:
-        "Everything in Package 2, plus your own booking system for every service, so you no longer need Acuity. Glam, travel, bridal, photoshoots and both of your classes book right on your site, and every client lands in your own CRM the moment they book. The same kind of setup Makeup by Roko runs on.",
+        "Everything in Package 2, plus ==your own booking system for every service==, so you no longer need Acuity. Glam, travel, bridal, photoshoots and both of your classes book right on your site, and every client lands in your own CRM the moment they book. The same kind of setup Makeup by Roko runs on.",
       more: {
         title: "What the extra $2,500 gets you.",
         p: "With Packages 1 and 2, clients leave your site to book on Acuity, and your client records live there. Here everything is one system in your name: one link in your bio for booking, classes, your shop and your work, every client and payment in one place, and no more monthly Acuity bill.",

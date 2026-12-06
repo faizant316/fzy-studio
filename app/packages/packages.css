@@ -118,7 +118,7 @@
 .fzp-sub.hi { display: inline-block; margin-top: 9px; padding: 4px 9px; border-radius: 3px; background: var(--p-ink); color: #fff; font-size: 0.78rem; font-weight: 500; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .fzp-price { flex: none; text-align: right; }
 .fzp-price b { display: block; font-size: 1.9rem; font-weight: 600; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-.fzp-price span { display: block; margin-top: 6px; font-size: 0.74rem; color: var(--p-gray); white-space: nowrap; }
+.fzp-price > span { display: block; margin-top: 6px; font-size: 0.74rem; color: var(--p-gray); white-space: nowrap; }
 .fzp-tag { display: inline-block; vertical-align: 2px; margin-left: 8px; padding: 4px 7px 3px; border-radius: 2px; background: var(--p-ink); color: #fff; font-family: var(--font-mono), ui-monospace, monospace; font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.3; }
 .fzp-pitch { margin-top: 12px; max-width: 60ch; font-size: 0.93rem; line-height: 1.7; color: var(--p-soft); }
 .fzp-why { margin-top: 14px; padding: 14px 16px; background: var(--p-tint); border-radius: 4px; font-size: 0.88rem; line-height: 1.65; color: var(--p-soft); }
@@ -223,3 +223,75 @@
   .fzp-glance > div:nth-child(odd) { padding-left: 14px; }
   .fzp-glance > div:first-child { padding-left: 0; }
 }
+
+/* A soft pink highlighter stroke behind a few key words (Marked in PackagesDoc). */
+.fzp-hl { padding: 0 0.12em; margin: 0 -0.12em; border-radius: 2px; background: linear-gradient(transparent 46%, rgba(242, 140, 176, 0.3) 46%, rgba(242, 140, 176, 0.3) 94%, transparent 94%); -webkit-box-decoration-break: clone; box-decoration-break: clone; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* ── Site film: the client's own site, typed in and played (SiteFilm.tsx) ── */
+.fzf { margin: 4px 0 24px; }
+.fzf figcaption { margin-top: 14px; text-align: center; }
+.fzf-desk { display: none; position: relative; width: 100%; }
+.fzf-mob { position: relative; width: 76%; max-width: 290px; margin: 6px auto 0; }
+@media (min-width: 640px) { .fzf-desk { display: block; } .fzf-mob { display: none; } }
+.fzf-canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; transition: opacity .3s; }
+.fzf-canvas img { max-width: none; }
+
+.fzf-window { overflow: hidden; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(20, 20, 20, 0.12), 0 44px 80px -44px rgba(20, 20, 20, 0.5), 0 14px 30px -20px rgba(20, 20, 20, 0.3); }
+.fzf-bar { position: relative; z-index: 3; display: flex; align-items: center; gap: 26px; padding: 0 24px; background: #f4f1ee; border-bottom: 1px solid rgba(20, 20, 20, 0.1); }
+.fzf-lights { display: flex; gap: 10px; }
+.fzf-lights i { width: 16px; height: 16px; border-radius: 50%; background: #ff5f57; }
+.fzf-lights i:nth-child(2) { background: #febc2e; }
+.fzf-lights i:nth-child(3) { background: #28c840; }
+.fzf-arrows { display: flex; gap: 14px; color: #a39d98; }
+.fzf-arrows svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.fzf-url { position: absolute; left: 50%; top: 12px; width: 640px; height: 40px; margin-left: -320px; border-radius: 10px; background: #e8e3df; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 21px; color: #222; transition: background-color .2s, box-shadow .2s; }
+.fzf-url.on { background: #fff; box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.5); }
+.fzf-url b, .fzf-pill b { font-weight: 500; letter-spacing: -0.01em; }
+.fzf-url .ph, .fzf-pill .ph { color: #8b8580; }
+.fzf-url svg { width: 15px; height: 15px; color: #6c6661; }
+.fzf-caret { display: inline-block; width: 2px; height: 24px; margin-left: 1px; background: #0a84ff; animation: fzf-blink 1s steps(1) infinite; }
+@keyframes fzf-blink { 50% { opacity: 0; } }
+.fzf-load { position: absolute; left: 0; bottom: -1px; height: 3px; width: 0; background: #0a84ff; opacity: 0; }
+.fzf-load.go { animation: fzf-load .72s cubic-bezier(0.3, 0.7, 0.4, 1) forwards; }
+@keyframes fzf-load { 0% { width: 0; opacity: 1; } 85% { width: 100%; opacity: 1; } 100% { width: 100%; opacity: 0; } }
+
+.fzf-view { position: absolute; left: 0; overflow: hidden; background: #fff; }
+.fzf-page { position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block; will-change: transform; }
+.fzf-layer { position: absolute; left: 0; top: 0; width: 100%; display: block; }
+.fzf-startwrap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; pointer-events: none; }
+.fzf-start { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding-top: 150px; background: #f6f3f0; transition: opacity .35s ease; }
+.fzf-start p { width: 560px; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; color: #3a3633; }
+.fzf-start div { width: 560px; margin-top: 22px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 16px; }
+.fzf-start i { aspect-ratio: 1; border-radius: 14px; background: #e6e0db; }
+.fzf-start.m { padding-top: 70px; }
+.fzf-start.m p { width: 320px; font-size: 22px; }
+.fzf-start.m div { width: 320px; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.fzf-start.m i { border-radius: 16px; }
+
+.fzf-cursor { position: absolute; left: 0; top: 0; z-index: 5; width: 34px; height: 34px; margin: -3.5px 0 0 -7px; transition: transform .75s cubic-bezier(0.45, 0, 0.2, 1); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25)); }
+.fzf-cursor path { transform-box: fill-box; transform-origin: 0 0; transition: transform .12s; }
+.fzf-cursor.down path { transform: scale(0.85); }
+.fzf-ring { position: absolute; z-index: 4; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; border: 3px solid rgba(20, 20, 20, 0.35); opacity: 0; pointer-events: none; animation: fzf-ring .55s ease-out; }
+@keyframes fzf-ring { 0% { opacity: 0; transform: scale(0.3); } 15% { opacity: 0.9; } 100% { opacity: 0; transform: scale(1.4); } }
+
+.fzf-phone { border-radius: 66px; background: #0b0b0c; box-shadow: 0 0 0 2px #b9b9bd, 0 0 0 3.5px #8f8f94, 0 44px 70px -36px rgba(20, 20, 20, 0.55); }
+.fzf-screen { position: relative; overflow: hidden; border-radius: 52px; background: #fff; }
+.fzf-status { position: absolute; left: 0; right: 0; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 6px 34px 0 46px; background: #fff; color: #111; font-size: 17px; }
+.fzf-status b { font-weight: 600; }
+.fzf-island { position: absolute; left: 50%; top: 11px; width: 120px; height: 34px; margin-left: -60px; border-radius: 20px; background: #000; }
+.fzf-icons { display: flex; align-items: center; gap: 6px; }
+.fzf-icons i { width: 17px; height: 11px; border-radius: 2px; background: #111; }
+.fzf-icons i:nth-child(2) { width: 15px; border-radius: 50% 50% 2px 2px; }
+.fzf-icons i:nth-child(3) { width: 25px; height: 12px; border-radius: 4px; background: none; box-shadow: inset 0 0 0 1.5px #111, inset 0 0 0 3.5px #fff, inset 0 0 0 12px #111; }
+.fzf-mbar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; height: 84px; padding: 10px 14px 0; background: rgba(250, 248, 246, 0.97); border-top: 1px solid rgba(20, 20, 20, 0.08); transition: transform .45s cubic-bezier(0.22, 1, 0.36, 1); }
+.fzf-mbar.min { transform: translateY(48px); }
+.fzf-mbar.gone { transform: translateY(100%); }
+.fzf-pill { height: 46px; border-radius: 14px; background: #ebe6e2; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 18px; color: #222; transition: background-color .3s, box-shadow .2s, height .3s, font-size .3s; }
+.fzf-pill.on { background: #fff; box-shadow: 0 0 0 2.5px rgba(10, 132, 255, 0.5); }
+.fzf-pill svg { width: 13px; height: 13px; color: #6c6661; }
+.fzf-mbar.min .fzf-pill { height: 30px; background: transparent; font-size: 14px; }
+.fzf-mbar .fzf-load { top: 0; bottom: auto; }
+.fzf-mbar .fzf-caret { height: 21px; }
+.fzf-tap { position: absolute; z-index: 6; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: rgba(255, 255, 255, 0.55); box-shadow: 0 0 0 2px rgba(20, 20, 20, 0.18); opacity: 0; pointer-events: none; animation: fzf-tap .6s ease-out; }
+@keyframes fzf-tap { 0% { opacity: 0; transform: scale(0.5); } 20% { opacity: 1; transform: scale(0.9); } 100% { opacity: 0; transform: scale(1.3); } }
+@media print { .fzf { display: none; } }

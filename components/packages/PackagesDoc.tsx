@@ -3,12 +3,30 @@
 // Nothing to sign. Every word and price comes from components/packages/data.ts.
 
 import { STUDIO, usd, type Breakdown } from "./data";
+import SiteFilm from "./SiteFilm";
 
 function Check() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <path d="M5 12.5l4.5 4.5L19 7.5" />
     </svg>
+  );
+}
+
+// ==phrase== in a line gets a soft pink highlighter stroke behind it.
+function Marked({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/==(.+?)==/).map((part, i) =>
+        i % 2 ? (
+          <span key={i} className="fzp-hl">
+            {part}
+          </span>
+        ) : (
+          part
+        ),
+      )}
+    </>
   );
 }
 
@@ -92,14 +110,22 @@ export default function PackagesDoc({ b }: { b: Breakdown }) {
                 <div>
                   <p className="fzp-label">Package {i + 1}</p>
                   <h3 className="fzp-opt-name">{o.name}</h3>
-                  {o.sub ? <p className={`fzp-sub${o.subHi ? " hi" : ""}`}>{o.sub}</p> : null}
+                  {o.sub ? (
+                    <p className={`fzp-sub${o.subHi ? " hi" : ""}`}>
+                      <Marked text={o.sub} />
+                    </p>
+                  ) : null}
                 </div>
                 <p className="fzp-price">
-                  <b>{usd(o.price)}</b>
+                  <b>
+                    <span className="fzp-hl">{usd(o.price)}</span>
+                  </b>
                   <span>one time</span>
                 </p>
               </div>
-              <p className="fzp-pitch">{o.pitch}</p>
+              <p className="fzp-pitch">
+                <Marked text={o.pitch} />
+              </p>
               {o.recommended ? (
                 <p className="fzp-why">
                   <b>Why I recommend it.</b> {o.recommended.why}
@@ -132,6 +158,7 @@ export default function PackagesDoc({ b }: { b: Breakdown }) {
                 </span>
                 <span>{o.weeks}</span>
               </p>
+              {o.film ? <SiteFilm film={o.film} /> : null}
             </article>
           ))}
         </div>
